@@ -50,3 +50,10 @@ node, the implementation returns the stored ordinate verbatim, so you get
 the exact input value even when the interpolant would otherwise round it.
 This matters when your ordinates are not exactly representable and you rely
 on the interpolant passing through its own data.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
